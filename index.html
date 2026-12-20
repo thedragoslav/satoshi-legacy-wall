@@ -1,1 +1,63 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Satoshi Legacy Wall</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;text-align:center}
+header{padding:60px 20px;background:radial-gradient(ellipse at top,#39250d,#090909 75%)}
+h1{font-size:clamp(35px,8vw,65px);margin:20px 0}
+.gold{color:#f7931a}
+.logo{font-size:65px;color:#f7931a}
+p{color:#bbb;line-height:1.6}
+.panel{max-width:750px;margin:20px auto;padding:25px;border:1px solid #59401d;border-radius:20px;background:#141414}
+.amount{font-size:42px;font-weight:bold;color:#f7931a}
+.progress{height:12px;background:#333;border-radius:20px;margin:20px 0}
+button{background:#f7931a;color:#111;border:0;border-radius:10px;padding:15px 25px;font-weight:bold;cursor:pointer}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:5px;max-width:1000px;margin:25px auto;padding:15px}
+.tile{background:#171717;border:1px solid #59401d;border-radius:5px;padding:13px 0;color:#d7a455;font-size:12px}
+.tile:hover{background:#483016}
+footer{padding:35px;color:#888;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">₿</div>
+<h1>THE SATOSHI<br><span class="gold">LEGACY WALL</span></h1>
+<p>1,000 people. 1,000 stories. One legacy.</p>
+<p>Leave your mark on the Bitcoin community.</p>
+<button onclick="document.getElementById('wall').scrollIntoView({behavior:'smooth'})">EXPLORE THE WALL</button>
+</header>
+<section class="panel">
+<p>PROJECT TARGET</p>
+<div class="amount">0.25 BTC</div>
+<div class="progress"></div>
+<p>1,000 planned spaces</p>
+<h3 class="gold">25,000 SATS PER SPACE</h3>
+<p>Choose your number, nickname and personal message.</p>
+<p>Coming soon — reservations and payments are not open yet.</p>
+</section>
+<h2 class="gold">THE LEGACY WALL</h2>
+<p>Preview of 1,000 numbered spaces</p>
+<div class="wall" id="wall"></div>
+<section class="panel">
+<h2>Become part of the story</h2>
+<p>An independent digital community project inspired by Bitcoin.</p>
+<p>Each purchased space will display a nickname and a personal message once the reservation system launches.</p>
+<button onclick="alert('Reservations are not open yet. Please check back soon.')">COMING SOON</button>
+</section>
+<footer>© The Satoshi Legacy Wall<br>Independent project. Not affiliated with Bitcoin developers.</footer>
+<script>
+const wall=document.getElementById('wall');
+for(let i=1;i<=1000;i++){
+const tile=document.createElement('div');
+tile.className='tile';
+tile.textContent='#'+String(i).padStart(4,'0');
+wall.appendChild(tile);
+}
+</script>
+</body>
+</html>
 
