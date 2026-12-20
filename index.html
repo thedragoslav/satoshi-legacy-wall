@@ -1,1 +1,132 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Satoshi Legacy Wall</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;text-align:center}
+header{padding:60px 20px;background:radial-gradient(ellipse at top,#39250d,#090909 75%)}
+h1{font-size:clamp(35px,8vw,65px)}
+.gold,h2{color:#f7931a}
+.logo{font-size:75px;color:#f7931a}
+p{color:#bbb;line-height:1.6}
+.panel{max-width:750px;margin:20px auto;padding:30px 20px;background:#171717;border:1px solid #554323;border-radius:20px}
+.amount{font-size:42px;color:#f7931a;font-weight:bold}
+progress{width:100%;height:18px;accent-color:#f7931a}
+button,a.cta{display:inline-block;background:#f7931a;color:#111;border:0;padding:16px 25px;border-radius:12px;font-weight:bold;text-decoration:none;cursor:pointer}
+#wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:8px;max-width:1100px;margin:auto;padding:20px}
+.slot{background:#171717;color:#e5b65c;border:1px solid #554323;padding:16px 3px;border-radius:8px;overflow-wrap:anywhere}
+.paid{background:#f7931a;color:#111}
+.unavailable{opacity:.5}
+footer{padding:35px 20px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">₿</div>
+<h1>THE SATOSHI<br><span class="gold">LEGACY WALL</span></h1>
+<p>1,000 people. 1,000 stories. One legacy.</p>
+<p>Leave your mark on the Bitcoin community.</p>
+<a class="cta" href="#legacy">EXPLORE THE WALL</a>
+</header>
+
+<section class="panel">
+<p>PROJECT TARGET</p>
+<div class="amount">0.25 BTC</div>
+<progress id="progress" value="0" max="1000"></progress>
+<p id="stats">Loading live wall...</p>
+<h2>25,000 SATS PER SPACE</h2>
+<p>An independent Bitcoin community project.</p>
+<p>Preview only. Reservations and payments are not open yet.</p>
+</section>
+
+<section id="legacy">
+<h2>THE LEGACY WALL</h2>
+<p id="status">Connecting to database...</p>
+<div id="wall"></div>
+</section>
+
+<section class="panel">
+<h2>BE PART OF THE STORY</h2>
+<p>One community. One thousand unique spaces.</p>
+<p>Choose your number, nickname, country and personal message when reservations open.</p>
+<button onclick="alert('Reservations are not open yet.')">COMING SOON</button>
+</section>
+
+<footer>
+The Satoshi Legacy Wall<br>
+Independent community project.<br>
+Not affiliated with Satoshi Nakamoto.
+</footer>
+
+<script>
+const URL = "https://zseylwwaopkfaziqviim.supabase.co";
+const KEY = "sb_publishable_lj7KmTxfIVLKo9wIJqdkzw_0IBFZu-I";
+
+async function loadWall(){
+ const wall = document.getElementById("wall");
+ const status = document.getElementById("status");
+
+ try{
+  const response = await fetch(
+   URL + "/rest/v1/legacy_wall?select=id,nickname,country,message,status&order=id.asc",
+   {headers:{apikey:KEY}}
+  );
+
+  if(!response.ok){
+   throw new Error("Connection failed");
+  }
+
+  const rows = await response.json();
+  const data = new Map(rows.map(r=>[r.id,r]));
+  wall.replaceChildren();
+
+  for(let i=1;i<=1000;i++){
+   const r=data.get(i);
+   const el=document.createElement("button");
+   el.className="slot";
+   el.textContent="#"+String(i).padStart(4,"0");
+
+   if(!r){
+    el.classList.add("unavailable");
+    el.disabled=true;
+   }
+
+   if(r && r.status==="paid"){
+    el.classList.add("paid");
+    el.textContent+=" "+(r.nickname||"");
+   }
+
+   el.onclick=()=>{
+    alert(r && r.status==="paid"
+     ? (r.nickname||"Supporter")+"\n"+(r.message||"")
+     : "Space #"+i+"\nReservations are not open yet.");
+   };
+
+   wall.appendChild(el);
+  }
+
+  const paid=rows.filter(r=>r.status==="paid").length;
+
+  document.getElementById("progress").value=paid;
+
+  document.getElementById("stats").textContent=
+   paid+" / 1000 confirmed spaces";
+
+  status.textContent="Live database connected";
+
+ }catch(error){
+  status.textContent="Database unavailable. Please try again later.";
+  document.getElementById("stats").textContent="Status unavailable";
+ }
+}
+
+loadWall();
+</script>
+</body>
+</html>
+
